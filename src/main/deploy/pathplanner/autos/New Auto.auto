@@ -1,0 +1,68 @@
+{
+  "version": "2025.0",
+  "command": {
+    "type": "sequential",
+    "data": {
+      "commands": [
+        {
+          "type": "sequential",
+          "data": {
+            "commands": [
+              {
+                "type": "path",
+                "data": {
+                  "pathName": "fromStarttoReef"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "ddd"
+                }
+              },
+              {
+                "type": "path",
+                "data": {
+                  "pathName": "fromReeftoLowCoral"
+                }
+              },
+              {
+                "type": "path",
+                "data": {
+                  "pathName": "fromLowCoraltoReef"
+                }
+              },
+              {
+                "type": "path",
+                "data": {
+                  "pathName": "fromReeftoMidCoral"
+                }
+              },
+              {
+                "type": "path",
+                "data": {
+                  "pathName": "fromMidCoraltoReef"
+                }
+              },
+              {
+                "type": "path",
+                "data": {
+                  "pathName": "fromReeftoTopCoral"
+                }
+              },
+              {
+                "type": "path",
+                "data": {
+                  "pathName": "fromTopCoraltoReef"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "resetOdom": true,
+  "folder": null,
+  "choreoAuto": false
+}
