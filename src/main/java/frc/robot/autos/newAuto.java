@@ -3,7 +3,6 @@ package frc.robot.autos;
 import frc.robot.Constants;
 import frc.robot.commands.MoveMotorDistance;
 import frc.robot.commands.MoveMotorsThenIndefector;
-import frc.robot.commands.StopAndMoveToTX;
 import frc.robot.commands.intake;
 import frc.robot.subsystems.LimelightSubsytem;
 import frc.robot.subsystems.Swerve;

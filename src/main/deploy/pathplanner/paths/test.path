@@ -8,20 +8,20 @@
       },
       "prevControl": null,
       "nextControl": {
-        "x": 3.438860894745891,
-        "y": 2.6082436986916067
+        "x": 3.8960040983606556,
+        "y": 2.1069672131147548
       },
       "isLocked": false,
       "linkedName": null
     },
     {
       "anchor": {
-        "x": 6.122999999999999,
-        "y": 2.114
+        "x": 5.022848360655738,
+        "y": 1.499749999999999
       },
       "prevControl": {
-        "x": 5.191973278799345,
-        "y": 1.0966714035755873
+        "x": 4.051844262295081,
+        "y": 1.111987704918032
       },
       "nextControl": null,
       "isLocked": false,
@@ -42,7 +42,7 @@
   },
   "goalEndState": {
     "velocity": 0,
-    "rotation": -176.7295120768164
+    "rotation": -179.39812708195063
   },
   "reversed": false,
   "folder": null,

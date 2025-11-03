@@ -115,7 +115,7 @@ public final class Constants {
 
         /* Swerve Profiling Values */
         /** Meters per Second */
-        public static final double maxSpeed = 4.5; //TODO: This must be tuned to specific robot
+        public static final double maxSpeed = 6; //TODO: This must be tuned to specific robot
         /** Radians per Second */
         public static final double maxAngularVelocity = 10.0; //TODO: This must be tuned to specific robot
 
@@ -129,7 +129,7 @@ public final class Constants {
             public static final int driveMotorID = 1;
             public static final int angleMotorID = 2;
             public static final int canCoderID = 34;
-            public static final Rotation2d angleOffset = Rotation2d.fromDegrees(186);
+            public static final Rotation2d angleOffset = Rotation2d.fromDegrees(324);
             public static final SwerveModuleConstants constants = 
                 new SwerveModuleConstants(driveMotorID, angleMotorID, canCoderID, angleOffset);
         }
@@ -139,7 +139,7 @@ public final class Constants {
             public static final int driveMotorID = 8;
             public static final int angleMotorID = 7;
             public static final int canCoderID = 31;
-            public static final Rotation2d angleOffset = Rotation2d.fromDegrees(133);
+            public static final Rotation2d angleOffset = Rotation2d.fromDegrees(229);
             public static final SwerveModuleConstants constants = 
                 new SwerveModuleConstants(driveMotorID, angleMotorID, canCoderID, angleOffset);
         }
@@ -149,7 +149,7 @@ public final class Constants {
             public static final int driveMotorID = 4;
             public static final int angleMotorID = 3;
             public static final int canCoderID = 33;
-            public static final Rotation2d angleOffset = Rotation2d.fromDegrees(110);
+            public static final Rotation2d angleOffset = Rotation2d.fromDegrees(346);
             public static final SwerveModuleConstants constants = 
                 new SwerveModuleConstants(driveMotorID, angleMotorID, canCoderID, angleOffset);
         }
@@ -159,7 +159,7 @@ public final class Constants {
             public static final int driveMotorID = 6;
             public static final int angleMotorID = 5;
             public static final int canCoderID = 32;
-            public static final Rotation2d angleOffset = Rotation2d.fromDegrees(67);
+            public static final Rotation2d angleOffset = Rotation2d.fromDegrees(341);
             public static final SwerveModuleConstants constants = 
                 new SwerveModuleConstants(driveMotorID, angleMotorID, canCoderID, angleOffset);
         }
@@ -171,11 +171,11 @@ public final class Constants {
     
         public static final double maxModuleSpeed = 4.5; // M/S
 
-        public static final PPHolonomicDriveController pathFollowerConfig = new PPHolonomicDriveController(
+     /*   public static final PPHolonomicDriveController pathFollowerConfig = new PPHolonomicDriveController(
       new PIDConstants(5.0, 0, 0), // Translation constants 
       new PIDConstants(5.0, 0, 0), // Rotation constants 
       maxModuleSpeed
-    );
+    );*/
 
 
 

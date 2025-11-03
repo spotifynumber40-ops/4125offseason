@@ -67,9 +67,9 @@ public class Swerve extends SubsystemBase {
 
   }
   
-   public void setupPathPlanner() {
-        RobotConfig config;
+   public void setupPathPlanner() {  
     try {
+        RobotConfig config;
       config = RobotConfig.fromGUISettings();
           // Configure AutoBuilder for holonomic drive
           AutoBuilder.configure(
@@ -85,14 +85,14 @@ public class Swerve extends SubsystemBase {
                 // swerveDrive.drive(speedsRobotRelative, swerveDrive.kinematics.toSwerveModuleStates(speedsRobotRelative), moduleFeedForwards.linearForces());
                 drive(speedsRobotRelative); // Modify this line to use your drive function
             },
-            // Method that will drive the robot given ROBOT RELATIVE ChassisSpeeds. Also
+            // Method that will drive the robot given ROB2OT RELATIVE ChassisSpeeds. Also
             // optionally outputs individual module feedforwards
             new PPHolonomicDriveController(
                 // PPHolonomicController is the built in path following controller for holonomic
                 // drive trains
-                new PIDConstants(5.0, 0.0, 0.0),
+                new PIDConstants(1.0, 0.4, 0.9),
                 // Translation PID constants
-                new PIDConstants(5.0, 0.0, 0.0)
+                new PIDConstants(1.0, 0.0, 0.9)
             // Rotation PID constants
             ),
             config,
@@ -117,7 +117,6 @@ public class Swerve extends SubsystemBase {
 
     // Preload PathPlanner Path finding
     // IF USING CUSTOM PATHFINDER ADD BEFORE THIS LINE
-    PathfindingCommand.warmupCommand().schedule();
         }
   
 

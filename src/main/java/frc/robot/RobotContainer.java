@@ -15,10 +15,14 @@ import edu.wpi.first.wpilibj2.command.button.Trigger;
 
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.signals.NeutralModeValue;
+import com.pathplanner.lib.auto.AutoBuilder;
+import com.pathplanner.lib.commands.FollowPathCommand;
 import com.ctre.phoenix6.hardware.CANrange;
 
 import java.util.List;
 import java.util.Map;
+
+import org.ejml.dense.row.linsol.qr.BaseLinearSolverQrp_DDRM;
 
 import frc.robot.autos.*;
 import frc.robot.commands.*;
@@ -41,7 +45,6 @@ public class RobotContainer {
     private final Joystick buttonBoard = new Joystick(2);
     private final Joystick buttonBoard2 = new Joystick(3);
 
-    private final Music KWest = new Music(); // Music control class
 
     /* ✅ Drive Controls */
     private final int translationAxis = XboxController.Axis.kLeftY.value;
@@ -113,10 +116,13 @@ public class RobotContainer {
     public final Command tryThis = new newAuto(s_Swerve);
     
     /* ✅ SendableChooser for Autonomous Selection */
-    private final SendableChooser<Command> chooser = new SendableChooser<>();
+    private final SendableChooser<Command> chooser;
 
     /* ✅ Constructor */
     public RobotContainer() {
+                
+        FollowPathCommand.warmupCommand().schedule();
+
 
         cameraHandler = new CameraHandler(); // Initialize CameraHandler
 
@@ -124,7 +130,7 @@ public class RobotContainer {
         // Configure Limelight Network Tables
         setupLimelight();
         // Setup autonomous command options
-        setupAutonomousChooser();
+       // setupAutonomousChooser();
         // Start camera streams
 
         // Default Swerve Command for Teleoperation
@@ -143,6 +149,9 @@ public class RobotContainer {
         
         // Configure button bindings
         configureButtonBindings();
+
+        chooser = AutoBuilder.buildAutoChooser("Tests");
+        SmartDashboard.putData("Auto Mode", chooser);
 
         // Debugging: Print initial CANrange sensor reading
         System.out.println("Initializing CANrange Sensor...");
@@ -188,13 +197,14 @@ public class RobotContainer {
     /**
      * Setup autonomous chooser options.
      */
-    private void setupAutonomousChooser() {
+    /*private void setupAutonomousChooser() {
         chooser.setDefaultOption("try this auto", tryThis);
         chooser.addOption("blueside", oneNoteBlue);
         chooser.addOption("redside", oneNoteRed);
         chooser.addOption("sss", fourNote);
+        
         SmartDashboard.putData(chooser);
-    }
+    }*/
 
     /**
      * Define button-to-command mappings for driver/operator controls.
@@ -269,9 +279,7 @@ public class RobotContainer {
 
         // ✅ Driver Buttons
         zeroGyro.onTrue(new InstantCommand(() -> s_Swerve.zeroHeading()));
-        KanyeButton.onTrue(new InstantCommand(() -> KWest.Kanye()));
        // NoKanye.onTrue(new InstantCommand(() -> KWest.NoMoreKanye()));
-
 
         elevatorD.onFalse(new InstantCommand(() -> elevatorTest.stop()));
         elevatorD.onTrue(new InstantCommand(() -> elevatorTest.elevatorDown()));
