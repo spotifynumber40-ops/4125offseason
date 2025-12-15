@@ -251,7 +251,7 @@ public class RobotContainer {
        //driveDown.onFalse(new InstantCommand(() -> intake.stop()));
        driveUp.onTrue(new InstantCommand(() -> intake.algeaUp()));
        driveUp.onFalse(new InstantCommand(() -> intake.stop()));
-       pingPong.onTrue(new InstantCommand(() -> intake.intakeIn()));
+       pingPong.onTrue(new InstantCommand(() -> intake.ballShooter()));
        pingPong.onFalse(new InstantCommand(() -> intake.stop()));
 
        algaeIn.onTrue(new InstantCommand(() -> intake.algeaRollerIn()));
