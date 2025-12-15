@@ -29,8 +29,9 @@ public class intake {
     
     public void intakeIn(){
        // intakeLeftcoral.set(.9);// to go up
-        indefectorLeft.set(.15);
-        indefectorRight.set(-.15);
+        indefectorLeft.set(-1);
+        indefectorRight.set(-1
+        );
     }
     public void algeaRollerIn(){
         algeaRoller.set(1);

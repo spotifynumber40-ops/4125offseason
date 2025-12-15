@@ -23,6 +23,7 @@ import java.util.List;
 import java.util.Map;
 
 import org.ejml.dense.row.linsol.qr.BaseLinearSolverQrp_DDRM;
+import org.ejml.sparse.csc.decomposition.lu.LuUpLooking_DSCC;
 
 import frc.robot.autos.*;
 import frc.robot.commands.*;
@@ -55,7 +56,7 @@ public class RobotContainer {
     private final JoystickButton zeroGyro = new JoystickButton(driver, XboxController.Button.kY.value);
     private final JoystickButton robotCentric = new JoystickButton(driver, XboxController.Button.kStart.value);
     private final JoystickButton robotCentric2 = new JoystickButton(driver, XboxController.Button.kRightBumper.value);
-    private final JoystickButton KanyeButton = new JoystickButton(driver, XboxController.Button.kStart.value);
+   //   private final JoystickButton KanyeButton = new JoystickButton(driver, XboxController.Button.kStart.value);
     private final JoystickButton resetPosition = new JoystickButton(buttonBoard,9);
     private final JoystickButton resetPosition2 = new JoystickButton(buttonBoard,9);
 
@@ -63,9 +64,10 @@ public class RobotContainer {
     private final JoystickButton leftBump = new JoystickButton(driver, XboxController.Button.kLeftBumper.value);
     private final JoystickButton rightBump = new JoystickButton(driver, XboxController.Button.kRightBumper.value);
     private final JoystickButton driveUp = new JoystickButton(driver, XboxController.Button.kX.value);
-    private final JoystickButton driveDown = new JoystickButton(driver, XboxController.Button.kB.value);
+   // private final JoystickButton driveDown = new JoystickButton(driver, XboxController.Button.kB.value);
     private final JoystickButton algaeIn = new JoystickButton(buttonBoard2,11);
     private final JoystickButton algaeOut = new JoystickButton(buttonBoard2,10);
+    private final JoystickButton pingPong = new JoystickButton(buttonBoard2,10);
 
 
 
@@ -73,7 +75,7 @@ public class RobotContainer {
    private final JoystickButton L4Auto = new JoystickButton(buttonBoard, 12);
    private final JoystickButton L3 = new JoystickButton(buttonBoard, 10);
    private final JoystickButton L2 = new JoystickButton(buttonBoard, 11);
-   private final JoystickButton L1 = new JoystickButton(buttonBoard, 8);
+   //private final JoystickButton L1 = new JoystickButton(driver, XboxController.Button.kB.value);
  
 
 
@@ -82,12 +84,12 @@ public class RobotContainer {
    private final JoystickButton algaeUp = new JoystickButton(buttonBoard,1);
     private final JoystickButton algaeDown = new JoystickButton(buttonBoard,2);
 
-    private final JoystickButton elevatorUp = new JoystickButton(buttonBoard,6);
+    private final JoystickButton elevatorUp = new JoystickButton(driver, XboxController.Button.kStart.value);
     private final JoystickButton elevatorSlow = new JoystickButton(buttonBoard,5);
 
 
     private final JoystickButton eject = new JoystickButton(buttonBoard,4);
-   private final JoystickButton intakeCoral = new JoystickButton(buttonBoard,7);
+   private final JoystickButton align = new JoystickButton(driver, XboxController.Button.kB.value);
    private final JoystickButton elevatorD = new JoystickButton(buttonBoard,9);
    private final JoystickButton checkDistanceButton = new JoystickButton(buttonBoard,3);
    private final JoystickButton highAlgae = new JoystickButton(buttonBoard2,9);
@@ -96,6 +98,9 @@ public class RobotContainer {
 
     /* ✅ Subsystems */
     private final Swerve s_Swerve = new Swerve();
+    public Swerve getSwerve() {
+        return s_Swerve;
+    }
     private final intake intake = new intake();
     private final IntakeSubsystem intakeSubsystem = new IntakeSubsystem();
     private final IntakeMove intakeMove = new IntakeMove();
@@ -120,7 +125,7 @@ public class RobotContainer {
 
     /* ✅ Constructor */
     public RobotContainer() {
-                
+        
         FollowPathCommand.warmupCommand().schedule();
 
 
@@ -154,7 +159,7 @@ public class RobotContainer {
         SmartDashboard.putData("Auto Mode", chooser);
 
         // Debugging: Print initial CANrange sensor reading
-        System.out.println("Initializing CANrange Sensor...");
+        System.out.println("Initializing CAN3; Sensor...");
        // double testDistance = rangeSensor.getDistanceInFeet();
         //System.out.println("Initial CANrange Distance: " + testDistance + " feet");
         SmartDashboard.putNumber("Motor Position", motor1.getPosition().getValueAsDouble());
@@ -227,30 +232,33 @@ public class RobotContainer {
 
 
 
-      // highAlgae.onTrue(new AlgaePosition(motor3));
-
+       //align.onTrue(new InstantCommand(() -> AlignToAprilTag.()));
+       //align.onFalse(new InstantCommand(() -> elevatorTest.stop()));
 
        elevatorSlow.onTrue(new InstantCommand(() -> elevatorTest.elevatorHold()));
        elevatorSlow.onFalse(new InstantCommand(() -> elevatorTest.stop()));
 
-       intakeCoral.onTrue(new InstantCommand(() -> intake.intakeIn()));
-       intakeCoral.onFalse(new InstantCommand(() -> intake.stop()));
+      // align.onTrue(new InstantCommand(() -> intake.intakeIn()));
+      // align.onFalse(new InstantCommand(() -> intake.stop()));
+       align.onTrue(new AprilTagLime(s_Swerve, limelight));
 
 
        algaeDown.onTrue(new InstantCommand(() -> intake.algeaDown()));
        algaeDown.onFalse(new InstantCommand(() -> intake.stop()));
        algaeUp.onTrue(new InstantCommand(() -> intake.algeaUp()));
        algaeUp.onFalse(new InstantCommand(() -> intake.stop()));
-       driveDown.onTrue(new InstantCommand(() -> intake.algeaDown()));
-       driveDown.onFalse(new InstantCommand(() -> intake.stop()));
+       //driveDown.onTrue(new InstantCommand(() -> intake.algeaDown()));
+       //driveDown.onFalse(new InstantCommand(() -> intake.stop()));
        driveUp.onTrue(new InstantCommand(() -> intake.algeaUp()));
        driveUp.onFalse(new InstantCommand(() -> intake.stop()));
+       pingPong.onTrue(new InstantCommand(() -> intake.intakeIn()));
+       pingPong.onFalse(new InstantCommand(() -> intake.stop()));
 
        algaeIn.onTrue(new InstantCommand(() -> intake.algeaRollerIn()));
        algaeIn.onFalse(new InstantCommand(() -> intake.stop()));
 
-       L1.onTrue(new InstantCommand(() -> intake.oneElevator()));
-       L1.onFalse(new InstantCommand(() -> intake.stop()));
+      // L1.onTrue(new InstantCommand(() -> intake.oneElevator()));
+       //L1.onFalse(new InstantCommand(() -> intake.stop()));
 
 
        // L4Auto.onTrue(new MoveMotorDistance(List.of(motor1, motor2), 10.2));

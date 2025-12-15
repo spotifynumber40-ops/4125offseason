@@ -4,7 +4,6 @@
 
 package frc.robot;
 
-
 import org.littletonrobotics.junction.LogFileUtil;
 import org.littletonrobotics.junction.LoggedRobot;
 import org.littletonrobotics.junction.Logger;
@@ -28,14 +27,12 @@ import edu.wpi.first.wpilibj2.command.CommandScheduler;
  * the package after creating this project, you must also update the build.gradle file in the
  * project.
  */
-public class Robot extends LoggedRobot{
+public class Robot extends LoggedRobot {
   private VideoSink server;
-
 
   public static final CTREConfigs ctreConfigs = new CTREConfigs();
 
   private Command m_autonomousCommand;
-
   private RobotContainer m_robotContainer;
 
   /**
@@ -44,27 +41,28 @@ public class Robot extends LoggedRobot{
    */
   @Override
   public void robotInit() {
-    
-    Logger.recordMetadata("ProjectName", "MyProject"); // Set a metadata value
+    // ✅ Set metadata FIRST before any logging setup
+    Logger.recordMetadata("ProjectName", "MyProject");
 
-if (isReal()) {
-    Logger.addDataReceiver(new WPILOGWriter()); // Log to a USB stick ("/U/logs")
-    Logger.addDataReceiver(new NT4Publisher()); // Publish data to NetworkTables
-} else {
-    setUseTiming(false); // Run as fast as possible
-    String logPath = LogFileUtil.findReplayLog(); // Pull the replay log from AdvantageScope (or prompt the user)
-    Logger.setReplaySource(new WPILOGReader(logPath)); // Read replay log
-    Logger.addDataReceiver(new WPILOGWriter(LogFileUtil.addPathSuffix(logPath, "_sim"))); // Save outputs to a new log
-}
+    // ✅ Configure logging based on robot mode
+    if (isReal()) {
+        Logger.addDataReceiver(new WPILOGWriter()); // Log to USB stick
+        Logger.addDataReceiver(new NT4Publisher()); // Publish to NetworkTables
+    } else {
+        setUseTiming(false); // Run as fast as possible in simulation
+        String logPath = LogFileUtil.findReplayLog(); // Get replay log
+        Logger.setReplaySource(new WPILOGReader(logPath)); // Read replay log
+        Logger.addDataReceiver(new WPILOGWriter(LogFileUtil.addPathSuffix(logPath, "_sim"))); // Save outputs
+    }
 
-Logger.start(); // Start logging! No more data receivers, replay sources, or metadata values may be added.
+    // ✅ Start logging BEFORE initializing RobotContainer
+    Logger.start();
 
-  
-    // autonomous chooser on the dashboard.
+    // ✅ NOW initialize RobotContainer (after Logger.start())
     m_robotContainer = new RobotContainer();
-
+    
+    System.out.println("✅ Robot initialization complete!");
   }
-
 
   /**
    * This function is called every robot packet, no matter the mode. Use this for items like
@@ -93,7 +91,6 @@ Logger.start(); // Start logging! No more data receivers, replay sources, or met
   @Override
   public void autonomousInit() {
     m_autonomousCommand = m_robotContainer.getAutonomousCommand();
-    
 
     // schedule the autonomous command (example)
     if (m_autonomousCommand != null) {
@@ -116,17 +113,9 @@ Logger.start(); // Start logging! No more data receivers, replay sources, or met
     }
   }
 
-  
-
   /** This function is called periodically during operator control. */
   @Override
-  public void teleopPeriodic() {
-
-  }
-
- 
-
-
+  public void teleopPeriodic() {}
 
   @Override
   public void testInit() {

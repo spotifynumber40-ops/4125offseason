@@ -77,22 +77,21 @@ public class Swerve extends SubsystemBase {
             // Robot pose supplier
             this::resetPose,
             // Method to reset odometry (will be called if your auto has a starting pose)
-            this::getSpeeds,
+            this::getSpeeds,    
             // ChassisSpeeds supplier. MUST BE ROBOT RELATIVE
             (speedsRobotRelative, moduleFeedForwards) -> {
-                // Assuming you have a drive method that takes ChassisSpeeds and SwerveModuleStates
-                // and applies feedforward
-                // swerveDrive.drive(speedsRobotRelative, swerveDrive.kinematics.toSwerveModuleStates(speedsRobotRelative), moduleFeedForwards.linearForces());
-                drive(speedsRobotRelative); // Modify this line to use your drive function
+                SwerveModuleState[] moduleStates = Constants.Swerve.swerveKinematics.toSwerveModuleStates(speedsRobotRelative);
+                SwerveDriveKinematics.desaturateWheelSpeeds(moduleStates, Constants.Swerve.maxSpeed);
+                setModuleStates(moduleStates);
             },
             // Method that will drive the robot given ROB2OT RELATIVE ChassisSpeeds. Also
             // optionally outputs individual module feedforwards
             new PPHolonomicDriveController(
                 // PPHolonomicController is the built in path following controller for holonomic
                 // drive trains
-                new PIDConstants(1.0, 0.4, 0.9),
+                new PIDConstants(5.0, 0.0, 0.0),
                 // Translation PID constants
-                new PIDConstants(1.0, 0.0, 0.9)
+                new PIDConstants(5.0, 0.0, 0.0)
             // Rotation PID constants
             ),
             config,
@@ -250,6 +249,14 @@ public class Swerve extends SubsystemBase {
     
     public void drive(ChassisSpeeds chassisSpeeds) {
         desiredChassisSpeeds = chassisSpeeds;
+     // Convert chassis speeds to module states
+    SwerveModuleState[] moduleStates = Constants.Swerve.swerveKinematics.toSwerveModuleStates(chassisSpeeds);
+    
+    // Desaturate to make sure speeds are achievable
+    SwerveDriveKinematics.desaturateWheelSpeeds(moduleStates, Constants.Swerve.maxSpeed);
+    
+    // Set the module states
+    setModuleStates(moduleStates);
       }
 
 
